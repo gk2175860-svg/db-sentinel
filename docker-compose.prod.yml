@@ -102,6 +102,8 @@ services:
       context: ./web-dashboard
       dockerfile: Dockerfile.prod
     container_name: db-sentinel-web-dashboard
+    environment:
+      - API_PROXY_TARGET=${API_PROXY_TARGET:-http://agent-engine:8000}
     ports:
       - "80:80"
     depends_on:
